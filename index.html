@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Person? 💕</title>
+  <meta name="description" content="A special message just for you — straight from my heart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating petals canvas -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Sparkle cursor trail -->
+  <div id="sparkle-container"></div>
+
+  <!-- =============================================
+       PAGE 1 — INTRO
+       ============================================= -->
+  <section class="page" id="page-intro">
+    <div class="intro-bg-overlay"></div>
+    <div class="intro-content">
+      <div class="intro-flowers">
+        <img src="flowers.png" alt="Romantic roses" class="flowers-hero" id="flowers-hero" />
+        <div class="flowers-glow"></div>
+      </div>
+      <div class="heart-beat">💗</div>
+      <h1 class="title-text">Hey, You…</h1>
+      <p class="subtitle">I have something important to tell you.<br/>Something I've been holding in my heart.</p>
+      <button class="btn-magic" id="btn-open-heart" onclick="goToPage('page-letter')">
+        <span>Open Your Heart</span>
+        <div class="btn-ripple"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =============================================
+       PAGE 2 — LOVE LETTER
+       ============================================= -->
+  <section class="page hidden" id="page-letter">
+    <div class="scene-photo-left">
+      <img src="couple.png" alt="A beautiful moment together" class="scene-photo" />
+      <div class="scene-photo-caption">"Every moment with you is a memory I treasure."</div>
+    </div>
+    <div class="letter-envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="letter-paper">
+          <div class="letter-header">
+            <span class="letter-date">June 15, 2026</span>
+            <span class="letter-icon">✉️</span>
+          </div>
+          <div class="letter-text">
+            <p>My dearest,</p>
+            <p>
+              From the very first moment I saw you, something shifted inside me —
+              like the world suddenly made a little more sense. You have this
+              rare, effortless way of making everything feel warmer, lighter, better.
+            </p>
+            <p>
+              You are the person I think about when something amazing happens.
+              You are the calm I reach for on difficult days.
+              You are the laugh that echoes in my head at the most unexpected times.
+            </p>
+            <p>
+              I don't want to imagine a single chapter of my story without you in it.
+            </p>
+            <p class="letter-signature">— Yours, always ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-magic btn-secondary" onclick="goToPage('page-reasons')">
+      There's more… <span>→</span>
+    </button>
+  </section>
+
+  <!-- =============================================
+       PAGE 3 — REASONS
+       ============================================= -->
+  <section class="page hidden" id="page-reasons">
+    <h2 class="section-title">Why It's Always Been You</h2>
+    <div class="reasons-grid">
+      <div class="reason-card" style="--delay: 0.1s">
+        <div class="reason-icon">🌸</div>
+        <p>The way your eyes light up when you're excited about something</p>
+      </div>
+      <div class="reason-card" style="--delay: 0.2s">
+        <div class="reason-icon">🌙</div>
+        <p>How you make ordinary days feel like something worth remembering</p>
+      </div>
+      <div class="reason-card" style="--delay: 0.3s">
+        <div class="reason-icon">🌿</div>
+        <p>Your kindness — the quiet, genuine kind that speaks without words</p>
+      </div>
+      <div class="reason-card" style="--delay: 0.4s">
+        <div class="reason-icon">✨</div>
+        <p>The way you make me feel seen, understood, and at home</p>
+      </div>
+      <div class="reason-card" style="--delay: 0.5s">
+        <div class="reason-icon">🦋</div>
+        <p>The butterflies — they never went away, not even for a single day</p>
+      </div>
+      <div class="reason-card" style="--delay: 0.6s">
+        <div class="reason-icon">🌺</div>
+        <p>Your strength, your warmth, your beautiful and irreplaceable soul</p>
+      </div>
+    </div>
+    <button class="btn-magic btn-secondary" onclick="goToPage('page-proposal')">
+      And now… the real reason 💕 <span>→</span>
+    </button>
+  </section>
+
+  <!-- =============================================
+       PAGE 4 — THE PROPOSAL
+       ============================================= -->
+  <section class="page hidden" id="page-proposal">
+    <div class="proposal-scene">
+
+      <!-- Heart Gift Box — the hero image -->
+      <div class="gift-container" id="gift-container">
+        <img src="heart_gift.png" alt="Heart gift with roses" class="gift-img" />
+        <div class="gift-glow"></div>
+        <div class="gift-sparkles">
+          <span class="sparkle-dot s1">✦</span>
+          <span class="sparkle-dot s2">✦</span>
+          <span class="sparkle-dot s3">✦</span>
+          <span class="sparkle-dot s4">✦</span>
+          <span class="sparkle-dot s5">✦</span>
+        </div>
+      </div>
+
+      <h2 class="proposal-question">
+        Will You Be My<br/>Lifetime Partner? 💕
+      </h2>
+      <p class="proposal-sub">
+        Not just my girlfriend — my person.<br />
+        My adventure, my safe place, my forever favourite human.<br />
+        I choose you. Every single day. Will you choose me too?
+      </p>
+
+      <div class="answer-buttons" id="answer-buttons">
+        <button class="btn-yes" id="btn-yes" onclick="sayYes()">
+          Yes, always! 💖
+        </button>
+        <button class="btn-no" id="btn-no" onmousemove="runAway(event, this)" ontouchstart="runAway(event, this)">
+          Let me think…
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       PAGE 5 — YES! CELEBRATION
+       ============================================= -->
+  <section class="page hidden" id="page-yes">
+    <div class="celebration-content">
+      <div class="flowers-celebration">
+        <img src="flowers.png" alt="Celebration flowers" class="flowers-celebrate-img" />
+      </div>
+      <div class="big-emoji-burst">🎉</div>
+      <h2 class="celebration-title">She Said YES!!! 💕🌸</h2>
+      <p class="celebration-sub">
+        You just made me the happiest person on the planet.<br />
+        I promise to be your best friend, your biggest fan,<br />
+        and your person — through every beautiful chapter ahead.<br />
+        <br />
+        Here's to us. Our story starts now. 🌸✨
+      </p>
+      <div class="confetti-hearts" id="hearts-container"></div>
+      <a href="#" class="btn-magic btn-celebrate" onclick="replay()">
+        ↩ Relive the moment
+      </a>
+    </div>
+  </section>
+
+  <!-- Background Music -->
+  <!-- 👉 DROP YOUR OWN music.mp3 IN THIS FOLDER AND IT WILL PLAY AUTOMATICALLY -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-toggle" id="music-btn" onclick="toggleMusic()" title="Toggle music">
+    <span id="music-icon">🔇</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
